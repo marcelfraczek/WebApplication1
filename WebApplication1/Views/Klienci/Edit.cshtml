@@ -1,0 +1,15 @@
+﻿@model KlienciAppWeb.Models.Klient
+
+<h2>Edytuj klienta</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div>Imię: <input asp-for="Name" /></div>
+    <div>Nazwisko: <input asp-for="Surname" /></div>
+    <div>PESEL: <input asp-for="PESEL" /></div>
+    <div>Rok urodzenia: <input asp-for="BirthYear" type="number" /></div>
+    <div>Płeć (0 - M, 1 - K): <input asp-for="Gender" type="number" /></div>
+    <button type="submit">Zapisz</button>
+</form>
+
+<a asp-action="Index">Powrót</a>

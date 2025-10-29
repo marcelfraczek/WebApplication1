@@ -1,0 +1,30 @@
+﻿@model List<KlienciAppWeb.Models.Klient>
+
+<h2>Lista klientów</h2>
+<a asp-action="Create">Dodaj klienta</a>
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <th>Imię</th>
+        <th>Nazwisko</th>
+        <th>PESEL</th>
+        <th>Rok urodzenia</th>
+        <th>Płeć</th>
+        <th>Akcje</th>
+    </tr>
+    @foreach (var k in Model)
+    {
+        <tr>
+            <td>@k.Id</td>
+            <td>@k.Name</td>
+            <td>@k.Surname</td>
+            <td>@k.PESEL</td>
+            <td>@k.BirthYear</td>
+            <td>@(k.Gender == 0 ? "M" : "K")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@k.Id">Edytuj</a> |
+                <a asp-action="Delete" asp-route-id="@k.Id">Usuń</a>
+            </td>
+        </tr>
+    }
+</table>
